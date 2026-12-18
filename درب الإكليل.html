@@ -1,0 +1,521 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>درب الإكليل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: sunny daytime sticker-comic. Thick navy outlines, hard offset shadows, flat saturated color, a hero walking a trail toward a golden crown. */
+:root{
+  --sky1:#8ED4FF; --sky2:#E6F7FF; --ink:#1B2559; --paper:#FFFFFF; --mute:#5B6699;
+  --sun:#FFD23F; --coral:#FF6B6B; --leaf:#2EC27E; --grape:#7B5CFF; --teal:#17C3B2; --hill:#7ED957; --hill2:#4CBF5B;
+  --c:var(--coral); --ctext:#fff;
+  --display:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif; --body:"Cairo",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  background-color:var(--sky2);background-image:linear-gradient(var(--sky1),var(--sky2) 70%);background-attachment:fixed;
+  color:var(--ink);font-family:var(--body);font-weight:600;font-size:17px;line-height:1.6;
+  padding-block:14px 120px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;user-select:none;-webkit-user-select:none;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;left:-200px;width:150px;height:46px;border-radius:99px;background:#fff;opacity:.92;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:62px;height:62px;left:24px;top:-30px}.cloud::after{width:48px;height:48px;left:76px;top:-20px}
+.cloud:nth-child(1){top:9%;animation-duration:70s}
+.cloud:nth-child(2){top:24%;transform:scale(.7);animation-duration:95s;animation-delay:-40s}
+.cloud:nth-child(3){top:44%;transform:scale(.5);animation-duration:120s;animation-delay:-80s}
+@keyframes drift{to{left:calc(100% + 200px)}}
+.hills{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:0;pointer-events:none}
+.hills svg{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.screen{display:none}.screen.on{display:block;animation:hop .4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+.box{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink)}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 32px;border-radius:20px;border:3px solid var(--ink);
+  background:var(--sun);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;box-shadow:0 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.bigbtn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.bigbtn.alt{background:var(--paper);font-size:19px;min-height:50px}
+.ibtn{width:46px;height:46px;border-radius:14px;border:3px solid var(--ink);background:var(--paper);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;flex:none}
+.ibtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.ibtn svg{width:22px;height:22px}
+
+/* home */
+.top{text-align:center;padding:6px 0 4px}
+.crown{width:120px;height:96px;margin:0 auto -6px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(27,37,89,.25))}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,13vw,72px);line-height:1.1;margin:0;color:#fff;
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+.tag{margin:12px auto 0;max-width:28ch;font-size:19px;font-weight:700}
+.score{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:4px 18px;font-weight:800;font-size:20px}
+.score svg{width:24px;height:24px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:26px}
+.lcard{position:relative;text-align:right;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;background:var(--paper);transition:transform .12s,box-shadow .12s}
+.lcard:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.lcard .ic{width:64px;height:64px;border-radius:18px;border:3px solid var(--ink);background:var(--c);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink)}
+.lcard .ic svg{width:40px;height:40px}
+.lcard h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.2;margin:6px 0 0}
+.lcard small{color:var(--mute);font-weight:700}
+.dots{display:flex;gap:6px;margin-top:6px}
+.dots i{flex:1;height:14px;border-radius:99px;border:2.5px solid var(--ink);background:#E3E8FF}
+.dots i.f{background:var(--c)}
+
+/* lesson path */
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.phead h2{font-family:var(--display);font-weight:800;font-size:30px;margin:0;line-height:1.2;flex:1}
+.nodes{display:flex;flex-direction:column;gap:18px;padding:6px 4px}
+.node{display:flex;align-items:center;gap:14px;padding:12px 14px;text-align:right}
+.node:nth-child(even){margin-inline-start:28px}.node:nth-child(odd){margin-inline-end:28px}
+.node .n{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--c);color:var(--ctext);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:28px;flex:none;box-shadow:0 4px 0 var(--ink)}
+.node b{font-family:var(--display);font-size:22px;line-height:1.25;flex:1}
+.node .st{display:flex;gap:2px}.node .st svg{width:24px;height:24px}
+.node.lock{background:#EEF1FF;box-shadow:0 6px 0 #AEB6E3;border-color:#AEB6E3;color:#8790C2;pointer-events:none}
+.node.lock .n{background:#D5DAF5;border-color:#AEB6E3;box-shadow:0 4px 0 #AEB6E3;color:#8790C2}
+.node.cur{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 6px 0 var(--ink),0 0 0 6px rgba(255,210,63,.9)}}
+</style>
+<style>
+/* play */
+.hud{display:flex;align-items:center;gap:10px}
+.hearts{display:flex;gap:4px;flex:1;justify-content:center}
+.hearts svg{width:34px;height:34px;transition:transform .3s,filter .3s}
+.hearts .gone svg{filter:grayscale(1) opacity(.35);transform:scale(.7)}
+.trail{position:relative;height:64px;margin:14px 2px 6px}
+.trail .road{position:absolute;left:30px;right:30px;top:38px;height:14px;border-radius:99px;border:3px solid var(--ink);background:repeating-linear-gradient(90deg,#fff 0 14px,#FFE9A6 14px 28px)}
+.trail .goal{position:absolute;left:0;top:0;width:60px;height:52px}
+.hero{position:absolute;top:0;width:52px;height:56px;right:calc(var(--p,0) * (100% - 78px));transition:right .6s cubic-bezier(.3,1.4,.5,1)}
+.hero svg,.trail .goal svg{width:100%;height:100%;overflow:visible}
+.hero.jump{animation:jump .5s}
+@keyframes jump{40%{transform:translateY(-16px)}}
+.lvname{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 4px 10px}
+.lvname h2{font-family:var(--display);font-weight:800;font-size:25px;margin:0;line-height:1.2}
+.lvname span{font-weight:800;background:var(--c);color:var(--ctext);border:3px solid var(--ink);border-radius:99px;padding:0 14px;font-size:16px;white-space:nowrap}
+.card{padding:22px 18px 20px}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.q{font-size:clamp(20px,5.4vw,26px);font-weight:800;line-height:1.75;margin:0 0 16px}
+.blank{display:inline-block;min-width:96px;padding:0 12px;border-bottom:5px dashed var(--ink);text-align:center;vertical-align:baseline;border-radius:6px;transition:.25s;color:transparent}
+.blank.ok{border-bottom-style:solid;border-bottom-color:var(--leaf);background:#D6F7E5;color:var(--ink);animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.2)}}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:58px;padding:10px 16px;text-align:right;border-radius:18px;border:3px solid var(--ink);background:var(--paper);font-weight:800;font-size:clamp(17px,4.6vw,21px);line-height:1.5;box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s,background .2s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.opt.ok{background:var(--leaf);color:#fff;animation:pop .4s}
+.opt.no{background:#FFD6D6;color:#9b2c2c;border-color:#9b2c2c;box-shadow:0 5px 0 #9b2c2c;pointer-events:none;animation:shake .4s}
+.opt.sel{background:var(--sun)}
+.opt.done{background:var(--leaf);color:#fff;pointer-events:none}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{min-height:100px;text-align:center;font-family:var(--display);font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.opts.tf .opt svg{width:42px;height:42px}
+.opts.tf .opt:first-child{background:#D6F7E5}.opts.tf .opt:last-child{background:#FFE0E0}
+.opts.tf .opt.ok{background:var(--leaf)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols .opt{min-height:66px;font-size:clamp(14px,3.8vw,18px);padding:8px 12px;display:flex;align-items:center}
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:78px;padding:12px;border-radius:18px;border:3px dashed var(--ink);background:#F3F7FF;align-content:flex-start;margin-bottom:16px}
+.line .w{padding:2px 14px;border-radius:12px;border:3px solid var(--ink);background:var(--leaf);color:#fff;font-weight:800;font-size:19px;animation:pop .35s}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{min-height:46px;padding:2px 18px;border-radius:14px;border:3px solid var(--ink);background:var(--sun);font-weight:800;font-size:20px;box-shadow:0 4px 0 var(--ink);transition:transform .1s}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.chip.used{visibility:hidden}
+.chip.bad{animation:shake .4s;background:#FFB3B3}
+.ref{display:inline-block;margin:0 0 12px;padding:0 14px;border-radius:99px;background:var(--c);color:var(--ctext);border:3px solid var(--ink);font-weight:800;font-size:16px}
+.fb{min-height:60px;margin-top:14px;text-align:center;font-family:var(--display);font-size:27px;font-weight:800;opacity:0;transition:.3s;line-height:1.3}
+.fb.show{opacity:1;animation:pop .4s}
+.fb.good{color:var(--leaf)}.fb.bad{color:var(--coral)}
+.fb small{display:block;font-family:var(--body);font-size:16px;font-weight:700;color:var(--ink)}
+
+/* result */
+.res{text-align:center;padding:22px 16px 20px}
+.res h2{font-family:var(--display);font-weight:800;font-size:40px;margin:4px 0;line-height:1.2}
+.res p{margin:0;font-size:19px;font-weight:700}
+.bigstars{display:flex;justify-content:center;gap:4px;margin:4px 0 8px}
+.bigstars svg{width:86px;height:86px;animation:starin .6s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 5px 0 rgba(27,37,89,.3))}
+.bigstars svg:nth-child(2){animation-delay:.2s;margin-top:-20px}.bigstars svg:nth-child(3){animation-delay:.4s}
+@keyframes starin{from{transform:scale(0) rotate(-120deg);opacity:0}}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<canvas id="fx"></canvas>
+<div class="sky"><i class="cloud"></i><i class="cloud"></i><i class="cloud"></i></div>
+<div class="hills"><svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 60Q120 10 260 50T520 44T800 56V110H0Z" fill="#7ED957" stroke="#1B2559" stroke-width="3"/>
+  <path d="M0 86Q160 48 330 82T620 76T800 88V110H0Z" fill="#4CBF5B" stroke="#1B2559" stroke-width="3"/></svg></div>
+<div class="wrap" dir="rtl" lang="ar">
+
+<section class="screen on" id="home">
+  <div class="top">
+    <div class="crown" id="homeCrown"></div>
+    <h1>درب الإكليل</h1>
+    <p class="tag">حلّ التحديات وامشِ على الدرب حتى تصل إلى الإكليل</p>
+    <div class="box score" id="score"></div>
+  </div>
+  <div class="lessons" id="lessons"></div>
+</section>
+
+<section class="screen" id="path">
+  <div class="phead">
+    <button class="ibtn" id="pBack" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="#1B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h2 id="pTitle"></h2>
+  </div>
+  <div class="nodes" id="nodes"></div>
+</section>
+
+<section class="screen" id="play">
+  <div class="hud">
+    <button class="ibtn" id="quit" aria-label="الخروج"><svg viewBox="0 0 24 24" fill="none" stroke="#1B2559" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="hearts" id="hearts"></div>
+    <button class="ibtn" id="snd" aria-label="الصوت"></button>
+  </div>
+  <div class="trail" id="trail">
+    <div class="road"></div><div class="goal" id="goal"></div>
+    <div class="hero" id="hero"></div>
+  </div>
+  <div class="lvname"><h2 id="lvTitle"></h2><span id="lvCount"></span></div>
+  <div class="box card" id="card"><div id="stage"></div><div class="fb" id="fb"></div></div>
+</section>
+
+<section class="screen" id="result">
+  <div class="box res" id="resBox"></div>
+</section>
+
+</div>
+<script>
+"use strict";
+/* ---------- بيانات الأسئلة ---------- */
+const F=(q,a,d)=>({t:"fill",q,a,o:[a,...d]});
+const M=(q,o,a)=>({t:"mcq",q,o,a});
+const K=(q,a,d)=>({t:"mcq",q,o:[a,...d],a});
+const T=(q,a,fix)=>({t:"tf",q,a,fix});
+const O=(w,ref)=>({t:"order",w:w.replace(/[«»:،.]/g,"").split(/\s+/).filter(Boolean),ref});
+const P=pairs=>({t:"match",pairs});
+
+const LES=[
+{id:0,title:"القديس مارجرجس",sub:"أمير الشهداء",c:"#FF6B6B",ct:"#fff",icon:"shield",s5:"الآية الذهبية",s:[
+ [F("وُلد القديس مارجرجس في مدينة ____ بآسيا الصغرى.","كابادوكيا",["روما","أنطاكية"]),
+  F("كان والد مارجرجس قائدًا في الجيش ____ .","الروماني",["اليوناني","المصري"]),
+  F("استشهد والد مارجرجس عندما كان عمره ____ سنوات.","عشر",["خمس","عشرين"]),
+  F("التحق مارجرجس بالجيش عندما كان عمره ____ سنة.","سبع عشرة",["ثلاث عشرة","عشرين"]),
+  F("كن أمينًا إلى الموت فسأعطيك ____ .","إكليل الحياة",["كنزًا كبيرًا","قصرًا جميلًا"])],
+ [M("في أي قرن ميلادي وُلد القديس مارجرجس؟",["القرن الأول","القرن الثالث","القرن الخامس"],"القرن الثالث"),
+  M("ماذا كان يفعل مارجرجس في طفولته؟",["يصلي ويساعد الآخرين","يتشاجر مع أصدقائه","يرفض مساعدة الآخرين"],"يصلي ويساعد الآخرين"),
+  M("وصل مارجرجس إلى قيادة كام جندي؟",["١٠٠ جندي","٥٠٠ جندي","١٠٠٠ جندي"],"١٠٠٠ جندي"),
+  M("بماذا حاول الإمبراطور إغراء مارجرجس؟",["بالمال والمناصب","بالطعام فقط","بالملابس فقط"],"بالمال والمناصب"),
+  M("ما اللقب المشهور للقديس مارجرجس؟",["أمير الشهداء","أبو الرهبان","كاروز الديار المصرية"],"أمير الشهداء")],
+ [T("نشأ مارجرجس في أسرة مسيحية.",true),
+  T("وافق مارجرجس على عبادة الأصنام عندما أمر الإمبراطور بذلك.",false,"رفض مارجرجس عبادة الأصنام."),
+  T("أحب الجنود والقادة مارجرجس بسبب أمانته.",true),
+  T("بحسب الدرس، آمن الساحر بالسيد المسيح بعدما رأى المعجزة.",true),
+  T("نجح الإمبراطور في جعل مارجرجس يترك إيمانه.",false,"ثبت مارجرجس على إيمانه.")],
+ [K("ليه مارجرجس رفض المال والمناصب اللي عرضها الإمبراطور عليه؟","لأنه أحب ربنا يسوع المسيح أكثر من أي شيء وتمسك بإيمانه",["لأنه لم يكن محتاجًا لأي شيء","لأنه خاف من الإمبراطور"]),
+  K("بحسب الدرس، كام سنة تحمّل مارجرجس العذاب؟","سبع سنوات",["ثلاث سنوات","عشر سنوات"]),
+  K("في أي سنة استشهد مارجرجس، وأين دُفن جسده؟","سنة ٣٠٣ ميلادية، في مدينة اللد بفلسطين",["سنة ٥٠٠ ميلادية، في كابادوكيا","سنة ١٠٠ ميلادية، في روما"]),
+  K("إيه الصفات اللي نتعلمها من القديس مارجرجس؟","الشجاعة والأمانة والثبات في الإيمان ومحبة الآخرين",["الغضب والعناد","الخوف والكسل"]),
+  K("لو أصحابك طلبوا منك تعمل حاجة غلط، تعمل إيه؟","أرفض بشجاعة وأتمسك بالصح وأطلب مساعدة ربنا",["أوافقهم حتى لا يزعلوا","أعملها وأخفي الأمر"])],
+ [O("كن أمينًا إلى الموت فسأعطيك إكليل الحياة","رؤيا ٢: ١٠"),
+  K("ليه الآية دي مناسبة لسيرة القديس مارجرجس؟","لأنه فضل أمين لربنا ومتمسك بإيمانه لآخر حياته",["لأنه كان غنيًا جدًا","لأنه عاش حياة سهلة"])]
+]},
+{id:1,title:"مراجعة الآيات",sub:"خمس آيات جميلة",c:"#7B5CFF",ct:"#fff",icon:"book",s5:"اربط الآية بالشاهد",s:[
+ [F("هوذا حمل الله الذي يرفع ____ .","خطية العالم",["خطايا الناس","أحزان العالم"]),
+  F("فاخضعوا لله. قاوموا ____ فيهرب منكم.","إبليس",["الناس","الخوف"]),
+  F("الرب معك يا جبار ____ .","البأس",["الحرب","الشجاعة"]),
+  F("كن أمينًا إلى الموت فسأعطيك ____ .","إكليل الحياة",["كنزًا كبيرًا","مملكة"]),
+  F("الأرملة ____ قد ألقت أكثر من الجميع.","الفقيرة",["الغنية","الصغيرة"])],
+ [M("من هو حمل الله؟",["يوحنا المعمدان","السيد المسيح","موسى النبي"],"السيد المسيح"),
+  M("لمن قال ملاك الرب: «الرب معك يا جبار البأس»؟",["جدعون","داود","يونان"],"جدعون"),
+  M("ما المكافأة التي وعد بها الرب الإنسان الأمين؟",["المال","إكليل الحياة","قصر كبير"],"إكليل الحياة"),
+  M("مين اللي مدحها السيد المسيح بسبب عطائها؟",["امرأة غنية","أرملة فقيرة","ملكة"],"أرملة فقيرة"),
+  M("ماذا نفعل عندما يحاول إبليس أن يجعلنا نخطئ؟",["نسمع كلامه","نقاومه ونطيع ربنا","نستسلم له"],"نقاومه ونطيع ربنا")],
+ [T("السيد المسيح هو الذي يرفع خطية العالم.",true),
+  T("ربنا عايزنا نكون أمناء في بعض الأوقات بس.",false,"ربنا عايزنا أمناء في كل وقت."),
+  T("الأرملة الفقيرة أعطت أكثر من الآخرين في نظر السيد المسيح.",true),
+  T("لما نقاوم إبليس ونخضع لربنا، إبليس بيهرب مننا.",true),
+  T("ربنا بيحب العطية الكبيرة فقط، ومش مهم إحنا بنعطي بمحبة ولا لأ.",false,"ربنا بينظر إلى المحبة التي في القلب.")],
+ [K("مين اللي قال عن السيد المسيح إنه حمل الله؟","يوحنا المعمدان",["بطرس الرسول","موسى النبي"]),
+  K("يعني إيه أكون أمين؟","أقول الحق وأحافظ على الأمانة وأعمل الصح حتى لو محدش شايفني",["أعمل الصح لما الناس تشوفني بس","أحب نفسي أكتر من غيري"]),
+  K("ليه السيد المسيح مدح الأرملة الفقيرة رغم إن الفلوس اللي قدمتها كانت قليلة؟","لأنها أعطت من احتياجها وبكل محبة",["لأن الفلوس اللي قدمتها كانت كتير","لأنها كانت غنية"]),
+  K("لو صاحبك طلب منك تكذب، تفتكر أنهي آية من الدرس؟","فاخضعوا لله. قاوموا إبليس فيهرب منكم",["هوذا حمل الله الذي يرفع خطية العالم","الأرملة الفقيرة قد ألقت أكثر من الجميع"]),
+  K("لو أنت خايف من حاجة صعبة، أنهي آية تشجعك وتفكرك إن ربنا معاك؟","الرب معك يا جبار البأس",["كن أمينًا إلى الموت","هوذا حمل الله"])],
+ [P([["حمل الله","يوحنا ١: ٢٩"],["مقاومة إبليس","يعقوب ٤: ٧"],["جبار البأس","قضاة ٦: ١٢"],["إكليل الحياة","رؤيا ٢: ١٠"],["الأرملة الفقيرة","مرقس ١٢: ٤٣"]])]
+]},
+{id:2,title:"الأرملة والفلسان",sub:"العطاء بمحبة",c:"#FFB800",ct:"#1B2559",icon:"coins",s5:"الآية الذهبية",s:[
+ [F("كان اليهود يذهبون إلى هيكل ____ للصلاة وتقديم العطايا.","أورشليم",["الناصرة","بيت لحم"]),
+  F("الأرملة هي امرأة فقدت ____ .","زوجها",["بيتها","مالها"]),
+  F("وضعت الأرملة في صندوق العطايا ____ صغيرين.","فلسين",["دينارين","جنيهين"]),
+  F("كان الفلسان قطعتين من ____ .","النحاس",["الذهب","الفضة"]),
+  F("إن هذه الأرملة الفقيرة قد ألقت أكثر من جميع الذين ألقوا في ____ .","الخزانة",["الهيكل","السفينة"])],
+ [M("أين حدثت قصة الأرملة والفلسين؟",["في الهيكل","في السفينة","في الصحراء"],"في الهيكل"),
+  M("لماذا أراد الأغنياء في القصة أن يراهم الناس؟",["ليساعدوا الأرملة","ليمدحهم الناس","ليتعلموا الصلاة"],"ليمدحهم الناس"),
+  M("كيف قدمت الأرملة الفلسين؟",["بغضب","بحزن","بهدوء وفرح"],"بهدوء وفرح"),
+  M("من الذي لاحظ عطية الأرملة ومدحها؟",["السيد المسيح","أحد الأغنياء","جميع الناس"],"السيد المسيح"),
+  M("ما الذي ينظر إليه ربنا عندما نعطي؟",["شكل الملابس","المحبة التي في القلب","عدد الفلوس فقط"],"المحبة التي في القلب")],
+ [T("كان السيد المسيح يعلم تلاميذه في الهيكل.",true),
+  T("الأرملة قدمت فلوس كتير علشان الناس تمدحها.",false,"الأرملة قدمت فلسين فقط، بمحبة."),
+  T("الأغنياء قدموا من المال الفائض عن احتياجهم.",true),
+  T("استغرب التلاميذ لما السيد المسيح قال إن الأرملة أعطت أكثر من الجميع.",true),
+  T("العطاء لازم يكون فلوس فقط.",false,"نقدر نعطي بوقتنا وكلامنا الحلو وابتسامتنا.")],
+ [K("ليه السيد المسيح قال إن الأرملة قدمت أكتر من الأغنياء؟","لأنها أعطت كل ما عندها بمحبة، أما هم فأعطوا من الفائض عندهم",["لأن الفلسين كانا أكثر من مال الأغنياء","لأنها كانت أغنى من الجميع"]),
+  K("ليه الأرملة قدمت الفلسين من غير ما تحاول تلفت نظر الناس؟","لأنها كانت بتحب ربنا ومش مستنية مدح من الناس",["لأنها كانت خجلانة من الفلوس","لأنها كانت عايزة الناس تشوفها"]),
+  K("إيه الفرق بين إننا نعطي بمحبة وإننا نعطي علشان الناس تمدحنا؟","العطاء بمحبة يفرح ربنا، أما العطاء طلبًا للمدح فهدفه إرضاء الناس",["مفيش فرق بينهم","العطاء للمدح أحسن لأن الناس بتشوفه"]),
+  K("لو معاك فلوس قليلة، إزاي تقدر تفرح غيرك من غير فلوس؟","أساعده بوقتي أو بكلمة حلوة أو بابتسامة صادقة",["مش أقدر أفرحه","أستنى لما يبقى معايا فلوس كتير"]),
+  K("إيه أهم حاجة اتعلمناها من الأرملة والفلسين؟","قيمة العطية في المحبة اللي وراها، مش في حجمها",["قيمة العطية في كتر الفلوس","إن الناس تشوفنا ونحن بنعطي"])],
+ [O("الحق أقول لكم: إن هذه الأرملة الفقيرة قد ألقت أكثر من جميع الذين ألقوا في الخزانة","مرقس ١٢: ٤٣"),
+  K("إيه العطية اللي ممكن تقدمها من قلبك الأسبوع ده؟","أساعد زميلي أو أقول كلمة حلوة لشخص حزين",["مفيش، لأن معايا فلوس قليلة","أنتظر لما الناس تشوفني"])]
+]},
+{id:3,title:"يوحنا المعمدان",sub:"صوت صارخ في البرية",c:"#17C3B2",ct:"#fff",icon:"drop",s5:"الآية الذهبية",s:[
+ [F("كان اسم والد يوحنا المعمدان ____ الكاهن.","زكريا",["سمعان","هارون"]),
+  F("كان اسم والدة يوحنا المعمدان ____ .","أليصابات",["مريم","مرثا"]),
+  F("بشّر الملاك ____ زكريا بميلاد يوحنا.","جبرائيل",["ميخائيل","رافائيل"]),
+  F("كان يوحنا يرتدي ثوبًا من وبر ____ .","الإبل",["الغنم","الماعز"]),
+  F("هوذا حمل الله الذي يرفع ____ .","خطية العالم",["خطايا الناس","أحزان العالم"])],
+ [M("أين ظهر الملاك لزكريا الكاهن؟",["في الهيكل","في السفينة","في القصر"],"في الهيكل"),
+  M("أين عاش يوحنا المعمدان حياة بسيطة؟",["في القصر","في البرية","في أورشليم"],"في البرية"),
+  M("ماذا كان يأكل يوحنا المعمدان؟",["الخبز والسمك","الفاكهة واللبن","الجراد والعسل البري"],"الجراد والعسل البري"),
+  M("في أي سن بدأ يوحنا يكرز بحسب الدرس؟",["١٢ سنة","٣٠ سنة","٥٠ سنة"],"٣٠ سنة"),
+  M("أين كان يوحنا يعمد الناس؟",["في نهر الأردن","في نهر النيل","في البحر الأحمر"],"في نهر الأردن")],
+ [T("كان زكريا وأليصابات كبيرين في السن قبل ولادة يوحنا.",true),
+  T("امتلأ يوحنا من الروح القدس منذ بطن أمه.",true),
+  T("كان يوحنا يدعو الناس إلى التوبة.",true),
+  T("قال يوحنا للكهنة واللاويين إنه هو المسيح المنتظر.",false,"قال يوحنا إنه ليس المسيح، بل صوت صارخ في البرية."),
+  T("رأى يوحنا الروح القدس نازلًا مثل حمامة على السيد المسيح.",true)],
+ [K("إيه كانت رسالة يوحنا المعمدان؟","تهيئة قلوب الناس لمجيء السيد المسيح ودعوتهم إلى التوبة",["بناء الهيكل","جمع المال للفقراء"]),
+  K("ماذا قال يوحنا عندما سألوه عن نفسه؟","أنا صوت صارخ في البرية: قوّموا طريق الرب",["أنا المسيح المنتظر","أنا إيليا النبي"]),
+  K("إيه الفرق بين معمودية يوحنا والمعمودية التي أعلن أن المسيح سيعطيها؟","يوحنا كان يعمد بالماء للتوبة، والمسيح يعمد بالروح القدس",["لا فرق بينهما","يوحنا يعمد بالروح القدس والمسيح بالماء"]),
+  K("إزاي أظهر يوحنا تواضعه أمام السيد المسيح؟","أعلن أن المسيح أعظم منه، وأنه غير مستحق أن يحمل حذاءه",["قال إنه أعظم من المسيح","اختفى ولم يتكلم"]),
+  K("إزاي نجهز قلبنا لربنا زي ما يوحنا علم الناس؟","نتوب عن الغلط، ونصلي، ونطلب السماح لما نغلط، ونعيش بمحبة",["نهتم بمظهرنا فقط","نستنى لما نكبر"])],
+ [O("هوذا حمل الله الذي يرفع خطية العالم","يوحنا ١: ٢٩"),
+  K("مين قال الآية دي؟ وكان بيشير لمين؟","يوحنا المعمدان، وكان بيشير للسيد المسيح",["بطرس، وكان بيشير ليوحنا","موسى، وكان بيشير لإيليا"])]
+]}
+];
+
+/* ---------- أدوات ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const PRAISE=["أحسنت!","برافو!","ممتاز!","شاطر!","رائع!","عظيم!"];
+const SECN=["أكمل","اختر الإجابة","صح أم خطأ","فكّر وطبّق"];
+
+let S={stars:{},sound:true};
+try{const r=localStorage.getItem("darb-save");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("darb-save",JSON.stringify(S))}catch(e){}};
+const key=(l,s)=>l+"-"+s;
+const secStars=(l,s)=>S.stars[key(l,s)]||0;
+const lessonStars=l=>[0,1,2,3,4].reduce((a,s)=>a+secStars(l,s),0);
+const totalStars=()=>LES.reduce((a,L)=>a+lessonStars(L.id),0);
+const secOpen=(l,s)=>s===0||secStars(l,s-1)>0;
+const secName=(l,s)=>s<4?SECN[s]:LES[l].s5;
+
+/* ---------- رسومات ---------- */
+const INK="#1B2559";
+const starSvg=(on=true)=>`<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.5 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z" fill="${on?"#FFD23F":"#E3E8FF"}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const heartSvg=`<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.8 12 21 12 21z" fill="#FF6B6B" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M7 9.5a2.6 2.6 0 0 1 2.4-1.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+const checkSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+const crossSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+const sndSvg=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#FFD23F"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+const crownSvg=`<svg viewBox="0 0 120 96"><path d="M12 78L6 26l30 26L60 12l24 40 30-26-6 52z" fill="#FFD23F" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="78" width="96" height="12" rx="5" fill="#FFB800" stroke="${INK}" stroke-width="4"/><circle cx="60" cy="62" r="7" fill="#FF6B6B" stroke="${INK}" stroke-width="3"/><circle cx="34" cy="66" r="5" fill="#17C3B2" stroke="${INK}" stroke-width="3"/><circle cx="86" cy="66" r="5" fill="#7B5CFF" stroke="${INK}" stroke-width="3"/></svg>`;
+const heroSvg=`<svg viewBox="0 0 52 56"><path d="M10 30Q6 46 12 52L22 40Z" fill="#FF6B6B" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><rect x="14" y="28" width="24" height="22" rx="9" fill="#7B5CFF" stroke="${INK}" stroke-width="2.6"/><circle cx="26" cy="17" r="13" fill="#FFD9B0" stroke="${INK}" stroke-width="2.6"/><path d="M13 15Q14 3 26 3Q38 3 39 15Q32 9 26 9Q19 9 13 15Z" fill="#6B3E1E" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21" cy="18" r="2" fill="${INK}"/><circle cx="31" cy="18" r="2" fill="${INK}"/><path d="M22 23Q26 27 30 23" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+const ICONS={
+  shield:`<svg viewBox="0 0 40 40"><path d="M20 3L35 8v12c0 9-6 15-15 18C11 35 5 29 5 20V8z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M20 11v18M12 18h16" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/></svg>`,
+  book:`<svg viewBox="0 0 40 40"><path d="M20 10Q12 5 4 8v24q8-3 16 2 8-5 16-2V8q-8-3-16 2z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M20 10v24" stroke="${INK}" stroke-width="3"/></svg>`,
+  coins:`<svg viewBox="0 0 40 40"><circle cx="14" cy="24" r="11" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="26" cy="15" r="11" fill="#FFD23F" stroke="${INK}" stroke-width="3"/><path d="M26 10v10" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`,
+  drop:`<svg viewBox="0 0 40 40"><path d="M20 4Q8 19 8 26a12 12 0 0 0 24 0Q32 19 20 4z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M14 27a6 6 0 0 0 5 5" stroke="#17C3B2" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>`
+};
+
+/* ---------- الصوت ---------- */
+let AC=null;
+function tone(f,d=.15,type="sine",t0=0,v=.16){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+const sfx={
+  tap:()=>tone(600,.06,"square",0,.06),
+  good:()=>{tone(784,.1,"triangle");tone(1047,.2,"triangle",.09)},
+  bad:()=>{tone(220,.22,"square",0,.07);tone(165,.28,"square",.1,.07)},
+  win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.25,"triangle",i*.09)),
+  lose:()=>[330,277,220].forEach((f,i)=>tone(f,.3,"triangle",i*.17))
+};
+
+/* ---------- قصاصات الاحتفال ---------- */
+const fx=$("#fx"),fc=fx.getContext("2d");let bits=[],running=false;
+function burst(n=70,y=.35){
+  if(reduce)return;
+  const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;
+  const cols=["#FFD23F","#FF6B6B","#2EC27E","#7B5CFF","#17C3B2","#fff"];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(Math.random()*9+4)*r;
+    bits.push({x:fx.width/2,y:fx.height*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*r,s:(Math.random()*7+5)*r,rot:Math.random()*6,vr:Math.random()*.3-.15,c:cols[i%6],round:i%3===0,life:1})}
+  if(!running){running=true;requestAnimationFrame(stepFx)}
+}
+function stepFx(){
+  fc.clearRect(0,0,fx.width,fx.height);
+  bits=bits.filter(b=>b.life>0&&b.y<fx.height+40);
+  for(const b of bits){b.vy+=.35*(devicePixelRatio||1);b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;b.life-=.006;
+    fc.save();fc.globalAlpha=Math.max(b.life,0);fc.translate(b.x,b.y);fc.rotate(b.rot);fc.fillStyle=b.c;fc.strokeStyle=INK;fc.lineWidth=2;
+    if(b.round){fc.beginPath();fc.arc(0,0,b.s/2,0,6.28);fc.fill();fc.stroke()}else{fc.fillRect(-b.s/2,-b.s/3,b.s,b.s*.66);fc.strokeRect(-b.s/2,-b.s/3,b.s,b.s*.66)}
+    fc.restore()}
+  if(bits.length)requestAnimationFrame(stepFx);else{running=false;fc.clearRect(0,0,fx.width,fx.height)}
+}
+
+/* ---------- الشاشات ---------- */
+const SCR=["home","path","play","result"];
+function show(id){SCR.forEach(s=>$("#"+s).classList.toggle("on",s===id));scrollTo(0,0)}
+function theme(l){const L=LES[l];const r=document.documentElement.style;r.setProperty("--c",L.c);r.setProperty("--ctext",L.ct)}
+
+function renderHome(){
+  $("#homeCrown").innerHTML=crownSvg;
+  $("#score").innerHTML=starSvg()+" "+AR(totalStars())+" من "+AR(LES.length*15);
+  $("#lessons").innerHTML=LES.map(L=>`
+    <button class="box lcard" data-l="${L.id}" style="--c:${L.c}">
+      <span class="ic">${ICONS[L.icon]}</span><h3>${L.title}</h3><small>${L.sub}</small>
+      <span class="dots">${[0,1,2,3,4].map(s=>`<i class="${secStars(L.id,s)?"f":""}"></i>`).join("")}</span>
+      <small>${AR(lessonStars(L.id))} من ${AR(15)} نجمة</small></button>`).join("");
+  $("#snd").innerHTML=sndSvg(S.sound);
+}
+let CUR=0;
+function openPath(l){
+  CUR=l;theme(l);const L=LES[l];
+  $("#pTitle").textContent=L.title;
+  let cur=[0,1,2,3,4].find(s=>!secStars(l,s));
+  $("#nodes").innerHTML=[0,1,2,3,4].map(s=>{
+    const open=secOpen(l,s),st=secStars(l,s);
+    return `<button class="box node${open?"":" lock"}${s===cur?" cur":""}" data-s="${s}" ${open?"":"disabled"}>
+      <span class="n">${AR(s+1)}</span><b>${secName(l,s)}</b>
+      <span class="st">${[1,2,3].map(n=>starSvg(n<=st)).join("")}</span></button>`}).join("");
+  show("path");
+}
+
+/* ---------- تشغيل مرحلة ---------- */
+let R=null;
+function startSec(l,s){
+  theme(l);
+  R={l,s,items:LES[l].s[s],qi:0,lives:3,busy:false};
+  $("#lvTitle").textContent=LES[l].title+" · "+secName(l,s);
+  $("#goal").innerHTML=crownSvg;$("#hero").innerHTML=heroSvg;
+  show("play");drawHearts();renderQ();
+}
+function drawHearts(){
+  $("#hearts").innerHTML=[0,1,2].map(n=>`<span class="${n<R.lives?"":"gone"}" style="display:inline-flex">${heartSvg}</span>`).join("");
+}
+function setProg(p){
+  $("#trail").style.setProperty("--p",p);
+  const h=$("#hero");h.classList.remove("jump");void h.offsetWidth;h.classList.add("jump");
+}
+function say(txt,good,sub){
+  const f=$("#fb");f.className="fb";void f.offsetWidth;
+  f.innerHTML=txt+(sub?`<small>${sub}</small>`:"");f.className="fb show "+(good?"good":"bad");
+}
+function right(extra){
+  R.busy=true;sfx.good();burst(34,.3);say(PRAISE[Math.random()*PRAISE.length|0],true,extra);
+  R.qi++;setProg(R.qi/R.items.length);
+  setTimeout(()=>R.qi>=R.items.length?finish(true):renderQ(),extra?1700:1000);
+}
+function wrong(sub){
+  sfx.bad();R.lives--;drawHearts();
+  const c=$("#card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+  say("حاول مرة أخرى",false,sub);
+  if(R.lives<=0){R.busy=true;setTimeout(()=>finish(false),1000)}
+}
+function renderQ(){
+  R.busy=false;$("#fb").className="fb";
+  $("#lvCount").textContent=AR(R.qi+1)+" من "+AR(R.items.length);
+  const it=R.items[R.qi],st=$("#stage");
+  ({fill:qMcq,mcq:qMcq,tf:qTf,order:qOrder,match:qMatch})[it.t](it,st);
+}
+
+/* اختيار من متعدد + أكمل */
+function qMcq(it,st){
+  const fill=it.t==="fill";
+  const qh=fill?it.q.replace("____",'<span class="blank" id="bl">'+it.a+"</span>"):it.q;
+  const long=it.o.some(o=>o.length>26);
+  st.innerHTML=`<p class="q">${qh}</p><div class="opts${fill&&!long?" two":""}">${shuffle(it.o).map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+  st.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy)return;
+    if(b.textContent===it.a){b.classList.add("ok");if(fill)$("#bl").classList.add("ok");right()}
+    else{b.classList.add("no");wrong()}
+  }));
+}
+/* صح أم خطأ */
+function qTf(it,st){
+  st.innerHTML=`<p class="q">${it.q}</p><div class="opts tf"><button class="opt" data-v="1">${checkSvg}صح</button><button class="opt" data-v="0">${crossSvg}خطأ</button></div>`;
+  st.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy)return;
+    if((b.dataset.v==="1")===it.a){b.classList.add("ok");right(it.fix)}
+    else{b.classList.add("no");wrong(it.a?"العبارة صحيحة.":"العبارة غير صحيحة.")}
+  }));
+}
+/* رتّب الآية */
+function qOrder(it,st){
+  st.innerHTML=`<span class="ref">${it.ref}</span><p class="q" style="margin-bottom:10px">رتّب كلمات الآية بالترتيب الصحيح:</p>
+    <div class="line" id="line"></div><div class="bank">${shuffle(it.w.map((w,i)=>({w,i}))).map(o=>`<button class="chip">${o.w}</button>`).join("")}</div>`;
+  let k=0;
+  st.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+    if(R.busy)return;
+    if(ch.textContent===it.w[k]){
+      k++;ch.classList.add("used");sfx.tap();
+      const s=document.createElement("span");s.className="w";s.textContent=ch.textContent;$("#line").appendChild(s);
+      if(k===it.w.length)right();
+    }else{ch.classList.remove("bad");void ch.offsetWidth;ch.classList.add("bad");wrong("فكّر في الكلمة التي تأتي بعد هذه الكلمات.")}
+  }));
+}
+/* صِل */
+function qMatch(it,st){
+  const A=it.pairs.map((p,i)=>({t:p[0],i})),B=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
+  st.innerHTML=`<p class="q">اختر الموضوع ثم الشاهد المناسب له:</p><div class="cols"><div class="opts" id="ca">${A.map(a=>`<button class="opt" data-i="${a.i}">${a.t}</button>`).join("")}</div><div class="opts" id="cb">${B.map(b=>`<button class="opt" data-i="${b.i}">${b.t}</button>`).join("")}</div></div>`;
+  let sel=null,done=0;
+  st.querySelectorAll("#ca .opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy||b.classList.contains("done"))return;sfx.tap();
+    st.querySelectorAll("#ca .opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;
+  }));
+  st.querySelectorAll("#cb .opt").forEach(b=>b.addEventListener("click",()=>{
+    if(R.busy||!sel||b.classList.contains("done"))return;
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");sel=null;sfx.good();burst(16,.4);
+      if(++done===it.pairs.length)right()}
+    else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500);wrong("هذا ليس الشاهد المناسب.")}
+  }));
+}
+
+/* ---------- نهاية المرحلة ---------- */
+function finish(won){
+  const {l,s}=R,stars=won?Math.max(1,R.lives):0;
+  if(won){S.stars[key(l,s)]=Math.max(secStars(l,s),stars);save();sfx.win();burst(120,.3);setTimeout(()=>burst(80,.25),500)}
+  else sfx.lose();
+  const lessonDone=won&&[0,1,2,3,4].every(k=>secStars(l,k)>0);
+  const msg=!won?"انتهت القلوب. جرّب مرة أخرى وسوف تنجح.":
+    lessonDone&&s===4?"أنهيت الدرس كله وحصلت على الإكليل!":
+    stars===3?"بدون أي خطأ! أداء رائع.":stars===2?"أحسنت! خطأ واحد فقط.":"نجحت! حاول مرة أخرى لتجمع نجومًا أكثر.";
+  $("#resBox").innerHTML=`
+    ${won?`<div style="width:90px;height:72px;margin:0 auto">${crownSvg}</div>`:""}
+    <div class="bigstars">${[1,2,3].map(n=>starSvg(n<=stars)).join("")}</div>
+    <h2>${won?"أحسنت!":"لا بأس"}</h2><p>${msg}</p>
+    <div class="acts">
+      ${won&&s<4?`<button class="bigbtn" id="rNext">التحدي التالي</button>`:""}
+      <button class="bigbtn alt" id="rAgain">${won?"العب مرة أخرى":"حاول مرة أخرى"}</button>
+      <button class="bigbtn alt" id="rBack">قائمة الدرس</button>
+    </div>`;
+  show("result");
+  const n=$("#rNext");if(n)n.onclick=()=>startSec(l,s+1);
+  $("#rAgain").onclick=()=>startSec(l,s);
+  $("#rBack").onclick=()=>openPath(l);
+}
+
+/* ---------- الأحداث ---------- */
+$("#lessons").addEventListener("click",e=>{const b=e.target.closest(".lcard");if(b){sfx.tap();openPath(+b.dataset.l)}});
+$("#nodes").addEventListener("click",e=>{const b=e.target.closest(".node");if(b&&!b.disabled){sfx.tap();startSec(CUR,+b.dataset.s)}});
+$("#pBack").addEventListener("click",()=>{renderHome();show("home")});
+$("#quit").addEventListener("click",()=>openPath(R.l));
+$("#snd").addEventListener("click",()=>{S.sound=!S.sound;save();$("#snd").innerHTML=sndSvg(S.sound);sfx.tap()});
+renderHome();
+</script>
+
+</body></html>
